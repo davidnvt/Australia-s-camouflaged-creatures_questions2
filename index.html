@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Australia's Camouflaged Creatures | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;        /* reduced from 0.9rem */
+            color: #1e2f3c;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 2rem;
+            border-right: 1px solid var(--border-light);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 2rem 1.8rem;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;        /* reduced from 1.6rem */
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;        /* reduced */
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0.5rem 0 1rem;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 0 1.6rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0.8rem;
+            border-radius: 60px;
+            z-index: 10;
+        }
+        .dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.65rem;       /* reduced */
+            padding: 3px 10px;
+            border-radius: 40px;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v {
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0 2px;
+            transition: background 0.1s;
+        }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip {
+            position: fixed;
+            z-index: 10000;
+            background: #1e2f3c;
+            color: #f0f3f8;
+            border-radius: 20px;
+            padding: 12px 16px;
+            width: 340px;
+            max-width: 85vw;
+            font-size: 0.7rem;        /* reduced */
+            line-height: 1.45;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.65rem; }
+        .dynamic-tooltip .context { margin-top: 4px; color: #ffd966; font-size: 0.65rem; font-style: italic; }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;       /* reduced from 0.85rem */
+            line-height: 1.6;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .vocab-table {
+            width: 100%; border-collapse: collapse; margin: 2rem 0; background: white; border-radius: 24px;
+            overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.04); font-size: 0.65rem;  /* reduced */
+        }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48, #2c5a6e); color: white; padding: 10px 8px; font-weight: 600; font-size: 0.7rem; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 6px; }
+
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 1rem 1.3rem;      /* slightly less padding */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;         /* reduced */
+            margin-bottom: 0.9rem;
+            color: #1f3e48;
+            border-left: 4px solid #2c9c6e;
+            padding-left: 12px;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.7rem;         /* reduced */
+        }
+        .matching-table th, .matching-table td {
+            border: 1px solid #e2e9f0;
+            padding: 6px 4px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matching-table th:first-child,
+        .matching-table td:first-child {
+            text-align: left;
+        }
+        .matching-table th { background: #f1f5f9; font-weight: 600; font-size: 0.7rem; }
+        .question-cell { background: #fef9e6; font-weight: 600; cursor: default; font-size: 0.7rem; }
+        .radio-cell input { width: 14px; height: 14px; cursor: pointer; accent-color: #2c9c6e; margin: 0; }
+        .people-match-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .people-statement {
+            flex: 2;
+            font-size: 0.75rem;        /* reduced */
+            background: #faf9fe;
+            padding: 6px 12px;
+            border-radius: 14px;
+        }
+        .people-select {
+            width: 160px;
+            padding: 5px 8px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+        }
+        .summary-input { display: inline-block; width: 110px; margin: 0 4px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 4px 6px; font-size: 0.7rem; border-radius: 30px; border: 1.5px solid #d0dae5; text-align: center; }
+        .btn-submit {
+            background: #2c9c6e;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #2c9c6e;
+            display: none;
+            line-height: 1.5;
+        }
+        .explanation-box.show { display: block; }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        .sound-icon {
+            font-size: 0.7rem;
+            margin-left: 4px;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE with compact font -->
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-paw"></i> Australia's camouflaged creatures</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Reading</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2</div>
+        </div>
+
+        <p><strong>A.</strong> Most <span class="v b2" data-word="species" data-level="b2">species</span> use <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> to some extent. If they are <span class="v b2" data-word="convincing" data-level="b2">convincing</span>, they <span class="v b1" data-word="survive" data-level="b1">survive</span> to pass their <span class="v b2" data-word="genes" data-level="b2">genes</span> on to future generations. After generations of <span class="v b2" data-word="natural selection" data-level="b2">natural selection</span>, animals can develop <span class="v c1" data-word="astonishingly" data-level="c1">astonishingly</span> complex <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> techniques, <span class="v b2" data-word="manipulating shape" data-level="b2">manipulating shape</span>, colour and movement. ‘The <span class="v b2" data-word="principle" data-level="b2">principle</span> of camouflage is to make it <span class="v b2" data-word="economically unviable" data-level="b2">economically unviable</span> for a <span class="v b2" data-word="predator" data-level="b2">predator</span> to pursue a particular species of <span class="v b2" data-word="prey" data-level="b2">prey</span>.’ explains Professor Mark Elgar, of the University of Melbourne. ‘Camouflage increases the search time and, as a consequence, the predator will simply target another species, either because it doesn’t see the <span class="v b2" data-word="camouflaged" data-level="b2">camouflaged</span> individual or it just finds something more obvious to do.</p>
+        
+        <p><strong>B.</strong> The easiest way for an animal to <span class="v b2" data-word="disguise" data-level="b2">disguise</span> itself is to be <span class="v b2" data-word="invisible" data-level="b2">invisible</span> in its surroundings. To that end, <span class="v b2" data-word="stick and leaf insects" data-level="b2">stick and leaf insects</span> have <span class="v b2" data-word="evolved" data-level="b2">evolved</span> complex <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> to hide themselves from predators. Many have the <span class="v b2" data-word="texture" data-level="b2">texture</span> of sticks or dry leaves, while others <span class="v b2" data-word="imitate" data-level="b2">imitate</span> living <span class="v b2" data-word="foliage" data-level="b2">foliage</span>, even the <span class="v b2" data-word="veins" data-level="b2">veins</span> in a leaf. Some insects develop <span class="v b2" data-word="blemishes" data-level="b2">blemishes</span> to match the <span class="v b2" data-word="spots" data-level="b2">spots</span> caused by disease. A <span class="v b1" data-word="convincing" data-level="b1">convincing</span> appearance only works if its owner also acts the part, so during the day the creature using this type of camouflage keeps <span class="v b2" data-word="motionless" data-level="b2">motionless</span>, or <span class="v b2" data-word="sways" data-level="b2">sways</span> like a dead leaf in the <span class="v b2" data-word="breeze" data-level="b2">breeze</span>. If <span class="v b2" data-word="disturbed" data-level="b2">disturbed</span>, it falls to the ground and <span class="v b2" data-word="stays still" data-level="b2">stays still</span>. <span class="v c1" data-word="entomologist" data-level="c1">Entomologist</span> Paul Zborowski, who has spent decades photographing <span class="v c1" data-word="inconspicuous" data-level="c1">inconspicuous</span> creatures, rates the desert insects of Central Australia as the most convincingly <span class="v b2" data-word="disguised" data-level="b2">disguised</span> creatures he's seen. ‘It's an <span class="v c1" data-word="incredibly" data-level="c1">incredibly</span> old <span class="v b2" data-word="habitat" data-level="b2">habitat</span> so the creatures have had a long time to <span class="v b2" data-word="adapt" data-level="b2">adapt</span>,’ Zborowski explains. Most of them behave like <span class="v b2" data-word="stones" data-level="b2">stones</span> and don't move all day feeding only at night.</p>
+        
+        <p><strong>C.</strong> A tawny frogmouth sitting <span class="v b2" data-word="motionless" data-level="b2">motionless</span> on a <span class="v b2" data-word="stump" data-level="b2">stump</span> also illustrates the importance of pairing <span class="v b2" data-word="a persuasive costume" data-level="b2">a persuasive costume</span> with behaviour. Professor Gisela Kaplan of the University of New England, in Australia, says the frogmouth's skill at <span class="v b2" data-word="camouflaging" data-level="b2">camouflaging</span> is learned behaviour. While <span class="v b2" data-word="adopting a pose" data-level="b2">adopting a pose</span> may be a <span class="v b2" data-word="reflex" data-level="b2">reflex</span> of the bird, and can be observed in a <span class="v b2" data-word="hatchling" data-level="b2">hatchling</span>’s first week, the ability to choose a backdrop which matches its colouration does not develop for 4 - 6 months. When the chicks land, they are usually highly <span class="v c1" data-word="conspicuous" data-level="c1">conspicuous</span>, and their parents try to <span class="v b2" data-word="signal" data-level="b2">signal</span> to them to move to a safe location.</p>
+        
+        <p><strong>D.</strong> Fixed camouflage is only good against a <span class="v b2" data-word="relatively" data-level="b2">relatively</span> unchanging environment, so some animals, such as the <span class="v b2" data-word="cuttlefish" data-level="b2">cuttlefish</span>, have <span class="v b2" data-word="evolved" data-level="b2">evolved</span> an <span class="v b2" data-word="adaptable" data-level="b2">adaptable</span> disguise. The cuttlefish can almost instantly change its colour, pattern and <span class="v b2" data-word="texture" data-level="b2">texture</span> to match its surroundings, using <span class="v c1" data-word="specialised" data-level="c1">specialised</span> cells and muscles. On Queensland's <span class="v b2" data-word="reefs" data-level="b2">reefs</span>, scientists have been studying another ocean <span class="v b2" data-word="dweller" data-level="b2">dweller</span> that uses colour change, although not to <span class="v b2" data-word="blend into" data-level="b2">blend into</span> the surroundings. Dr Karen Cheney, from the University of Queensland, says the bluestriped fangblenny <span class="v b2" data-word="alters" data-level="b2">alters</span> its colouration to <span class="v b2" data-word="mimic" data-level="b2">mimic</span> other species of fish, allowing it to travel with them and benefit from safety in numbers. Its most impressive <span class="v c1" data-word="impersonation" data-level="c1">impersonation</span> is of the black-with-neon-blue striped cleaner wrasse which eats the <span class="v b2" data-word="parasites" data-level="b2">parasites</span> on larger fish. Not only does the fangblenny benefit from the reduced <span class="v b2" data-word="predation" data-level="b2">predation</span> that comes with the wrasse’s beneficial relationships with other fish, but the <span class="v b2" data-word="disguise" data-level="b2">disguise</span> also lets it get closer to <span class="v b2" data-word="prey" data-level="b2">prey</span>. It <span class="v b2" data-word="darts out" data-level="b2">darts out</span> from the safety of the wrasse’s cleaning station to <span class="v b2" data-word="nip at" data-level="b2">nip at</span> unsuspecting fish passing by but doesn't attack those coming to be cleaned.</p>
+        
+        <p><strong>E.</strong> The most famous form of <span class="v b2" data-word="mimicry" data-level="b2">mimicry</span>, however, is for <span class="v b2" data-word="defence" data-level="b2">defence</span>, not attack, Batesian mimicry refers to animals that gain protection from predators by <span class="v b2" data-word="imitating" data-level="b2">imitating</span> a dangerous <span class="v b2" data-word="organism" data-level="b2">organism</span>, often using <span class="v b2" data-word="conspicuous" data-level="b2">conspicuous</span> colours. The nineteenth-century naturalist Henry Bates first suggested this camouflage technique after noticing that several Amazonian butterfly species looked the same. The technique was later called after him. In Australian waters, the harmless harlequin snake eel sports the same black and white bandings as the highly <span class="v c1" data-word="toxic" data-level="c1">toxic</span>, yellow-lipped sea krait, ensuring no predator will attack. However, the success of Batesian mimicry depends on the ratio of mimics to originals. If a predator <span class="v b2" data-word="encounters" data-level="b2">encounters</span> too many that are <span class="v b2" data-word="edible" data-level="b2">edible</span>, it will just assume none of the animals with those markings are dangerous, explains Martyn Robinson, an educational naturalist with the Australian Museum.</p>
+        
+        <p><strong>F.</strong> An <span class="v b2" data-word="imitation" data-level="b2">imitation</span> of a more dangerous creature needn’t be exact, just enough to make potential predators hesitate. The hawk moth caterpillar has markings <span class="v b2" data-word="resembling" data-level="b2">resembling</span> a snake’s eyes on its <span class="v b2" data-word="abdomen" data-level="b2">abdomen</span>. When <span class="v b2" data-word="confronted" data-level="b2">confronted</span>, the caterpillar pulls its head in and the eyes’ flash open. Whether the potential predator thinks it has seen a snake, or is simply <span class="v b2" data-word="startled" data-level="b2">startled</span> is unclear, but the outcome is that the caterpillar lives to see another day.</p>
+        
+        <p><strong>G.</strong> In Queensland's Tablelands, the <span class="v b2" data-word="chameleon gecko" data-level="b2">chameleon gecko</span> has another way of making predators <span class="v b2" data-word="hesitate" data-level="b2">hesitate</span>. Its body is brown, but its tail is banded in black and white. Robinson explains that if attacked, the chameleon gecko will <span class="v b2" data-word="drop off" data-level="b2">drop off</span> its tail, which will <span class="v b2" data-word="wriggle" data-level="b2">wriggle</span> around on the ground. Many lizards do this, but in the case of the chameleon gecko the tail bones actually <span class="v b2" data-word="rub" data-level="b2">rub</span> against one another, so it <span class="v b2" data-word="squeaks" data-level="b2">squeaks</span>. ‘The predator is, of course, thoroughly <span class="v b2" data-word="absorbed" data-level="b2">absorbed</span> by this black-and-white-striped, wriggling, squeaking thing on the ground, and the gecko can <span class="v b2" data-word="sneak away" data-level="b2">sneak away</span>,’ Robinson says, It's a one-time-only trick: the regrown tail is brown, the same as the gecko's body. Such <span class="v b2" data-word="precise" data-level="b2">precise</span> disguise and <span class="v b2" data-word="elaborate" data-level="b2">elaborate</span> trickery illustrate the limitless possibilities of nature. But, as Robinson points out, only the most successful illusionists are here to tell the tale.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonyms</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION compact -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    const vocabulary = [
+        { w: "species", lvl: "b2", en: "group of living organisms", vn: "loài", syn: "type, kind, variety", ipa: "/ˈspiː.ʃiːz/", context: "Most species use camouflage." },
+        { w: "camouflage", lvl: "b2", en: "disguise that blends with environment", vn: "ngụy trang", syn: "disguise, concealment, hiding", ipa: "/ˈkæm.ə.flɑːʒ/", context: "Animals use camouflage for protection." },
+        { w: "convincing", lvl: "b2", en: "able to make believe", vn: "thuyết phục", syn: "persuasive, credible, plausible", ipa: "/kənˈvɪn.sɪŋ/", context: "A convincing disguise." },
+        { w: "survive", lvl: "b1", en: "continue to live", vn: "sống sót", syn: "endure, persist, thrive", ipa: "/səˈvaɪv/", context: "Survive to pass genes." },
+        { w: "genes", lvl: "b2", en: "units of heredity", vn: "gen", syn: "DNA, chromosomes, hereditary units", ipa: "/dʒiːnz/", context: "Pass genes to offspring." },
+        { w: "natural selection", lvl: "b2", en: "evolution through adaptation", vn: "chọn lọc tự nhiên", syn: "evolution, adaptation, survival of fittest", ipa: "phrase", context: "Key evolutionary mechanism." },
+        { w: "astonishingly", lvl: "c1", en: "very surprisingly", vn: "đáng kinh ngạc", syn: "amazingly, remarkably", ipa: "/əˈstɒn.ɪ.ʃɪŋ.li/", context: "Astonishingly complex techniques." },
+        { w: "predator", lvl: "b2", en: "animal that hunts others", vn: "động vật săn mồi", syn: "hunter, carnivore, raptor", ipa: "/ˈpred.ə.tər/", context: "Avoid being eaten by predators." },
+        { w: "prey", lvl: "b2", en: "animal hunted by predator", vn: "con mồi", syn: "victim, quarry, target", ipa: "/preɪ/", context: "Species of prey." },
+        { w: "disguise", lvl: "b2", en: "alter appearance to hide", vn: "cải trang", syn: "conceal, mask, camouflage", ipa: "/dɪsˈɡaɪz/", context: "Disguise itself." },
+        { w: "invisible", lvl: "b2", en: "unable to be seen", vn: "vô hình", syn: "unseen, hidden, imperceptible", ipa: "/ɪnˈvɪz.ə.bəl/", context: "Invisible in surroundings." },
+        { w: "evolved", lvl: "b2", en: "developed gradually", vn: "tiến hóa", syn: "developed, adapted, progressed", ipa: "/ɪˈvɒlvd/", context: "Evolved complex camouflage." },
+        { w: "texture", lvl: "b2", en: "feel or appearance of surface", vn: "kết cấu", syn: "surface, grain, feel", ipa: "/ˈteks.tʃər/", context: "Texture of sticks." },
+        { w: "imitate", lvl: "b2", en: "copy or mimic", vn: "bắt chước", syn: "mimic, copy, simulate", ipa: "/ˈɪm.ɪ.teɪt/", context: "Imitate living foliage." },
+        { w: "foliage", lvl: "b2", en: "plant leaves", vn: "tán lá", syn: "leaves, greenery, vegetation", ipa: "/ˈfəʊ.li.ɪdʒ/", context: "Imitate foliage." },
+        { w: "blemishes", lvl: "b2", en: "imperfections, spots", vn: "vết nhơ", syn: "marks, flaws, stains", ipa: "/ˈblem.ɪ.ʃɪz/", context: "Develop blemishes to match spots." },
+        { w: "motionless", lvl: "b2", en: "not moving", vn: "bất động", syn: "still, stationary, immobile", ipa: "/ˈməʊ.ʃən.ləs/", context: "Keeps motionless." },
+        { w: "entomologist", lvl: "c1", en: "scientist studying insects", vn: "nhà côn trùng học", syn: "insect specialist, bug expert", ipa: "/ˌen.təˈmɒl.ə.dʒɪst/", context: "Entomologist Paul Zborowski." },
+        { w: "inconspicuous", lvl: "c1", en: "not easily noticed", vn: "không dễ thấy", syn: "unobtrusive, subtle, hidden", ipa: "/ˌɪn.kənˈspɪk.ju.əs/", context: "Photographing inconspicuous creatures." },
+        { w: "habitat", lvl: "b2", en: "natural home of organism", vn: "môi trường sống", syn: "environment, territory, home", ipa: "/ˈhæb.ɪ.tæt/", context: "Old habitat." },
+        { w: "adapt", lvl: "b2", en: "adjust to conditions", vn: "thích nghi", syn: "adjust, accommodate, conform", ipa: "/əˈdæpt/", context: "Long time to adapt." },
+        { w: "reflex", lvl: "b2", en: "automatic response", vn: "phản xạ", syn: "instinct, reaction, response", ipa: "/ˈriː.fleks/", context: "Pose may be a reflex." },
+        { w: "conspicuous", lvl: "c1", en: "very noticeable", vn: "dễ thấy", syn: "obvious, visible, prominent", ipa: "/kənˈspɪk.ju.əs/", context: "Highly conspicuous chicks." },
+        { w: "signal", lvl: "b2", en: "send a message", vn: "ra hiệu", syn: "indicate, gesture, communicate", ipa: "/ˈsɪɡ.nəl/", context: "Signal to move." },
+        { w: "adaptable", lvl: "b2", en: "able to change", vn: "có thể thích nghi", syn: "flexible, versatile, adjustable", ipa: "/əˈdæp.tə.bəl/", context: "Adaptable disguise." },
+        { w: "specialised", lvl: "c1", en: "designed for a particular purpose", vn: "chuyên biệt", syn: "specific, customised, expert", ipa: "/ˈspeʃ.əl.aɪzd/", context: "Specialised cells." },
+        { w: "reefs", lvl: "b2", en: "ridges of coral or rock", vn: "rạn san hô", syn: "coral reefs, shoals", ipa: "/riːfs/", context: "Queensland's reefs." },
+        { w: "mimic", lvl: "b2", en: "imitate closely", vn: "bắt chước", syn: "copy, ape, simulate", ipa: "/ˈmɪm.ɪk/", context: "Mimic other species." },
+        { w: "impersonation", lvl: "c1", en: "pretending to be another", vn: "sự đóng giả", syn: "imitation, acting, portrayal", ipa: "/ɪmˌpɜː.sənˈeɪ.ʃən/", context: "Impressive impersonation." },
+        { w: "parasites", lvl: "b2", en: "organisms that live on host", vn: "ký sinh trùng", syn: "leech, pest, organism", ipa: "/ˈpær.ə.saɪts/", context: "Eats parasites." },
+        { w: "predation", lvl: "b2", en: "act of preying", vn: "sự săn mồi", syn: "hunting, attack, capture", ipa: "/prɪˈdeɪ.ʃən/", context: "Reduced predation." },
+        { w: "mimicry", lvl: "b2", en: "close resemblance to another", vn: "sự bắt chước", syn: "imitation, copying, simulation", ipa: "/ˈmɪm.ɪ.kri/", context: "Famous form of mimicry." },
+        { w: "toxic", lvl: "c1", en: "poisonous", vn: "độc hại", syn: "poisonous, venomous, harmful", ipa: "/ˈtɒk.sɪk/", context: "Highly toxic sea krait." },
+        { w: "imitation", lvl: "b2", en: "copy of something", vn: "vật bắt chước", syn: "reproduction, replica, copy", ipa: "/ˌɪm.ɪˈteɪ.ʃən/", context: "Imitation of dangerous creature." },
+        { w: "manipulating shape", lvl: "b2", en: "changing form or structure", vn: "thao tác hình dạng", syn: "moulding form, altering shape", ipa: "phrase", context: "manipulating shape, colour and movement." },
+        { w: "principle", lvl: "b2", en: "fundamental truth or rule", vn: "nguyên lý", syn: "concept, doctrine, tenet", ipa: "/ˈprɪn.sə.pəl/", context: "The principle of camouflage." },
+        { w: "economically unviable", lvl: "c1", en: "not profitable or cost-effective", vn: "không khả thi về kinh tế", syn: "unprofitable, unsustainable", ipa: "phrase", context: "make it economically unviable for a predator." },
+        { w: "stick and leaf insects", lvl: "b2", en: "insects mimicking twigs/leaves", vn: "bọ que và bọ lá", syn: "phasmids, walking sticks", ipa: "phrase", context: "stick and leaf insects have evolved." },
+        { w: "veins", lvl: "b2", en: "vascular tubes in leaves", vn: "gân lá", syn: "nerves, ribbing", ipa: "/veɪnz/", context: "the veins in a leaf." },
+        { w: "spots", lvl: "b2", en: "small round marks", vn: "đốm", syn: "dots, speckles, markings", ipa: "/spɒts/", context: "match the spots caused by disease." },
+        { w: "sways", lvl: "b2", en: "moves slowly side to side", vn: "đu đưa", syn: "rocks, swings, oscillates", ipa: "/sweɪz/", context: "sways like a dead leaf." },
+        { w: "breeze", lvl: "b2", en: "gentle wind", vn: "gió nhẹ", syn: "wind, zephyr, draft", ipa: "/briːz/", context: "in the breeze." },
+        { w: "disturbed", lvl: "b2", en: "interrupted or alarmed", vn: "bị quấy rầy", syn: "bothered, unsettled, agitated", ipa: "/dɪˈstɜːbd/", context: "If disturbed, it falls." },
+        { w: "stays still", lvl: "b2", en: "remains motionless", vn: "đứng yên", syn: "freezes, stops moving", ipa: "phrase", context: "stays still." },
+        { w: "stones", lvl: "b2", en: "small rocks", vn: "đá cuội", syn: "pebbles, rocks", ipa: "/stəʊnz/", context: "behave like stones." },
+        { w: "stump", lvl: "b2", en: "remaining part of a tree trunk", vn: "gốc cây", syn: "base, remnant, block", ipa: "/stʌmp/", context: "sitting motionless on a stump." },
+        { w: "a persuasive costume", lvl: "c1", en: "convincing disguise", vn: "bộ ngụy trang thuyết phục", syn: "convincing camouflage, effective disguise", ipa: "phrase", context: "pairing a persuasive costume with behaviour." },
+        { w: "adopting a pose", lvl: "b2", en: "taking a posture", vn: "giả vờ tư thế", syn: "striking a stance, positioning", ipa: "phrase", context: "adopting a pose may be a reflex." },
+        { w: "hatchling", lvl: "b2", en: "newly hatched bird", vn: "chim non mới nở", syn: "chick, newborn", ipa: "/ˈhætʃ.lɪŋ/", context: "in a hatchling’s first week." },
+        { w: "relatively", lvl: "b2", en: "in comparison, moderately", vn: "tương đối", syn: "comparatively, fairly", ipa: "/ˈrel.ə.tɪv.li/", context: "relatively unchanging environment." },
+        { w: "cuttlefish", lvl: "b2", en: "marine mollusk with color-changing ability", vn: "mực nang", syn: "sepia, cephalopod", ipa: "/ˈkʌt.əl.fɪʃ/", context: "such as the cuttlefish." },
+        { w: "dweller", lvl: "b2", en: "inhabitant of a place", vn: "cư dân", syn: "resident, occupant", ipa: "/ˈdwel.ər/", context: "ocean dweller." },
+        { w: "blend into", lvl: "b2", en: "merge with surroundings", vn: "hòa vào", syn: "merge with, disappear into", ipa: "phrase", context: "blend into the surroundings." },
+        { w: "alters", lvl: "b2", en: "changes", vn: "thay đổi", syn: "modifies, adjusts, transforms", ipa: "/ˈɔːl.tər/", context: "alters its colouration." },
+        { w: "darts out", lvl: "b2", en: "moves suddenly outward", vn: "lao ra", syn: "rushes out, dashes", ipa: "phrase", context: "darts out from the safety." },
+        { w: "nip at", lvl: "b2", en: "bite lightly", vn: "cắn nhẹ", syn: "snap at, peck", ipa: "phrase", context: "nip at unsuspecting fish." },
+        { w: "defence", lvl: "b2", en: "protection against attack", vn: "phòng thủ", syn: "protection, safeguard, resistance", ipa: "/dɪˈfens/", context: "for defence, not attack." },
+        { w: "imitating", lvl: "b2", en: "copying", vn: "bắt chước", syn: "mimicking, simulating", ipa: "/ˈɪm.ɪ.teɪ.tɪŋ/", context: "imitating a dangerous organism." },
+        { w: "organism", lvl: "b2", en: "individual living thing", vn: "sinh vật", syn: "creature, being, life form", ipa: "/ˈɔː.ɡən.ɪ.zəm/", context: "dangerous organism." },
+        { w: "encounters", lvl: "b2", en: "meets unexpectedly", vn: "gặp phải", syn: "meets, comes across", ipa: "/ɪnˈkaʊn.tər/", context: "if a predator encounters too many." },
+        { w: "edible", lvl: "b2", en: "safe to eat", vn: "có thể ăn được", syn: "consumable, palatable", ipa: "/ˈed.ə.bəl/", context: "too many that are edible." },
+        { w: "resembling", lvl: "b2", en: "looking like", vn: "giống với", syn: "similar to, mimicking", ipa: "/rɪˈzem.blɪŋ/", context: "markings resembling a snake’s eyes." },
+        { w: "abdomen", lvl: "b2", en: "rear part of insect body", vn: "bụng", syn: "belly, stomach", ipa: "/ˈæb.də.mən/", context: "on its abdomen." },
+        { w: "confronted", lvl: "b2", en: "faced directly", vn: "đối mặt", syn: "faced, encountered", ipa: "/kənˈfrʌn.tɪd/", context: "When confronted, the caterpillar." },
+        { w: "startled", lvl: "b2", en: "suddenly surprised", vn: "giật mình", syn: "alarmed, shocked, surprised", ipa: "/ˈstɑː.təld/", context: "or is simply startled." },
+        { w: "chameleon gecko", lvl: "b2", en: "lizard with tail-shedding defense", vn: "tắc kè hoa", syn: "gecko species", ipa: "phrase", context: "the chameleon gecko." },
+        { w: "hesitate", lvl: "b2", en: "pause before action", vn: "do dự", syn: "waver, delay, falter", ipa: "/ˈhez.ɪ.teɪt/", context: "making predators hesitate." },
+        { w: "drop off", lvl: "b2", en: "detach and fall", vn: "rụng ra", syn: "detach, shed, sever", ipa: "phrase", context: "drop off its tail." },
+        { w: "wriggle", lvl: "b2", en: "twist and turn", vn: "ngọ nguậy", syn: "squirm, wiggle", ipa: "/ˈrɪɡ.əl/", context: "wriggle around on the ground." },
+        { w: "rub", lvl: "b2", en: "move against each other", vn: "cọ xát", syn: "scrape, grind, friction", ipa: "/rʌb/", context: "rub against one another." },
+        { w: "squeaks", lvl: "b2", en: "makes short high-pitched sound", vn: "kêu chít chít", syn: "squeals, chirps", ipa: "/skwiːks/", context: "so it squeaks." },
+        { w: "absorbed", lvl: "b2", en: "fully engrossed", vn: "bị thu hút", syn: "engrossed, captivated", ipa: "/əbˈzɔːbd/", context: "thoroughly absorbed by this." },
+        { w: "sneak away", lvl: "b2", en: "leave quietly and secretly", vn: "lẻn đi", syn: "slip away, escape unseen", ipa: "phrase", context: "gecko can sneak away." },
+        { w: "precise", lvl: "b2", en: "exact, accurate", vn: "chính xác", syn: "exact, meticulous, detailed", ipa: "/prɪˈsaɪs/", context: "such precise disguise." },
+        { w: "elaborate", lvl: "c1", en: "complex and detailed", vn: "tinh vi, phức tạp", syn: "intricate, sophisticated, detailed", ipa: "/iˈlæb.ər.ət/", context: "elaborate trickery." }
+    ];
+
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w === wordKey);
+        if (entry) return `<b>📘 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 <strong>${entry.en}</strong><br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div><div class="context">📖 ${entry.context || "Appears in the passage."}</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Definition not available.`;
+    }
+
+    let activeTooltip = null, hideTimeout = null;
+    function showTooltip(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 8;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        activeTooltip = div;
+    }
+    function hideTooltip() { hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 150); }
+    function playPronunciation(word) { if (!word) return; const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-US'; utterance.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance); }
+
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', (e) => { e.stopPropagation(); const word = el.getAttribute('data-word'); if (word) playPronunciation(word); });
+    });
+
+    const correctMap = { q14: "C", q15: "G", q16: "D", q17: "A", q18: "B", q19: "C", q20: "B", q21: "G", q22: "A", q23: "E", q24: "reefs", q25: "parasites", q26: "prey" };
+    let user = { q14:"",q15:"",q16:"",q17:"",q18:"", q19:"",q20:"",q21:"",q22:"",q23:"", q24:"",q25:"",q26:"" };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sections = ['A','B','C','D','E','F','G'];
+        const q14_18 = [{ num:14, text:"a species that signals its young to move to a place where they are less visible." },{ num:15, text:"an instance where sound is used to help an animal escape" },{ num:16, text:"a creature that can use camouflage to match a range of different backgrounds" },{ num:17, text:"a claim that the majority of animals disguise themselves in some way" },{ num:18, text:"examples of animals that use camouflage to look like plants" }];
+        let tableHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–18</div><div style="background:#f0f4fa; padding:10px; border-radius:16px; margin-bottom:18px; font-size:0.7rem;">Reading Passage 2 has seven sections, A-G.<br>Which section contains the following information?<br>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.</div><table class="matching-table"><thead><tr><th>Question</th>${sections.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+        for (let q of q14_18) {
+            tableHtml += `<tr><td class="question-cell"><strong>${q.num}.</strong> ${q.text}</td>`;
+            for (let s of sections) { const checked = (user[`q${q.num}`] === s); tableHtml += `<td class="radio-cell"><input type="radio" name="q${q.num}" value="${s}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`; }
+            tableHtml += `</tr>`;
+        }
+        tableHtml += `</tbody></table>`;
+        for (let q of q14_18) tableHtml += `<div id="exp-${q.num}" class="explanation-box"></div>`;
+        tableHtml += `</div>`;
+        
+        const peopleFull = [{ code:"A", name:"Professor Mark Elgar" },{ code:"B", name:"Paul Zborowski" },{ code:"C", name:"Professor Gisela Kaplan" },{ code:"D", name:"Dr Karen Cheney" },{ code:"E", name:"Henry Bates" },{ code:"F", name:"Martyn Robinson" }];
+        const statements19_23 = [{ num:19, text:"One species has a camouflage tactic that is not present from birth." },{ num:20, text:"Species that live in an ancient environment have become very effective at camouflaging themselves." },{ num:21, text:"Part of an animal is left behind to distract predators." },{ num:22, text:"If it takes too long to find one kind of prey, animals will look for an alternative source of food." },{ num:23, text:"Camouflage can involve copying a threatening type of animals." }];
+        let peopleHtml = `<div class="quiz-card"><div class="section-title">👥 Questions 19–23</div><div style="background:#f0f4fa; padding:10px; border-radius:16px; margin-bottom:18px; font-size:0.7rem;">Look at the following statements (Questions 19-23) and the list of people below.<br>Match each statement with the correct person, A-F.<br>Write the correct letter, A-F, in boxes 19-23 on your answer sheet.</div><div style="margin-bottom:12px; font-size:0.7rem;"><strong>List of people</strong><br>${peopleFull.map(p=>`${p.code}. ${p.name}`).join(' &nbsp;&nbsp; ')}</div>`;
+        for (let st of statements19_23) { peopleHtml += `<div class="people-match-item"><div class="people-statement"><strong>${st.num}.</strong> ${st.text}</div><select class="people-select" data-q="${st.num}" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${peopleFull.map(p=>`<option value="${p.code}" ${user[`q${st.num}`]===p.code ? 'selected' : ''}>${p.code}. ${p.name}</option>`).join('')}</select></div><div id="exp-${st.num}" class="explanation-box"></div>`; }
+        peopleHtml += `</div>`;
+        
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 24–26</div><div style="background:#f0f4fa; padding:10px; border-radius:16px; margin-bottom:18px; font-size:0.7rem;">Complete the summary below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>Write your answers in boxes 24-26 on your answer sheet.</div><div style="font-weight:700; margin:8px 0 4px; font-size:0.75rem;">The bluestriped fangblenny</div><div class="summary-block" style="font-size:0.7rem;">Dr Karen Cheney studies the bluestriped fangblenny on <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> off Queensland’s coast. She found that the fangblenny was able to make itself resemble other fish by adjusting its colouration. The fangblenny impersonates the striped cleaner wrasse, a fish that is welcomed by other species as it gets rid of their <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span>. The fangblenny can approach its <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> without drawing the attention of predators or disturbing the work of the striped cleaner wrasse.</div><div id="exp-summary" class="explanation-box"></div></div>`;
+        container.innerHTML = tableHtml + peopleHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        if (!submitted) {
+            for (let q of q14_18) document.querySelectorAll(`input[name="q${q.num}"]`).forEach(radio => radio.addEventListener('change', (e) => { if(e.target.checked) user[`q${q.num}`] = e.target.value; }));
+            document.querySelectorAll('.people-select').forEach(sel => sel.addEventListener('change', (e) => { user[`q${e.target.dataset.q}`] = e.target.value; }));
+            for (let i=24;i<=26;i++) document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            document.getElementById('submitBtn')?.addEventListener('click', evaluate);
+        } else evaluate();
+    }
+    
+    function getDetailedExplanation(qNum, correctAns, userAns) {
+        if (qNum >=14 && qNum <=18) {
+            const details = { 14: "Section C: parent tawny frogmouths signal their chicks to move to a safe location because chicks are initially conspicuous.", 15: "Section G: the chameleon gecko drops its tail which squeaks, using sound to distract the predator and escape.", 16: "Section D: the cuttlefish can instantly change colour, pattern, and texture to match a range of backgrounds (adaptable disguise).", 17: "Section A: 'Most species use camouflage to some extent' directly states that the majority disguise themselves.", 18: "Section B: stick and leaf insects imitate sticks, dry leaves, and living foliage – clear examples of looking like plants." };
+            return details[qNum] || "Refer to the relevant section.";
+        } else {
+            const details = { 19: "Professor Gisela Kaplan (Section C): while the pose is a reflex from birth, the ability to choose a matching backdrop develops after 4-6 months → tactic not present from birth.", 20: "Paul Zborowski (Section B): desert insects live in an incredibly old habitat and have had a long time to adapt → very effective camouflage.", 21: "Martyn Robinson (Section G): the chameleon gecko drops its tail (a body part) to distract predators; the tail even squeaks.", 22: "Professor Mark Elgar (Section A): camouflage increases search time, so predators target another species → alternative food source.", 23: "Henry Bates (Section E): Batesian mimicry involves harmless animals copying dangerous organisms for defence." };
+            return details[qNum] || "Refer to the passage.";
+        }
+    }
+    
+    function evaluate() {
+        submitted = true;
+        let total = 0;
+        for(let i=14;i<=18;i++) {
+            const ans = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (ans === correct); if(ok) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${ans || '(not selected)'} | Correct: ${correct}<br><br><strong>📖 Explanation (Question ${i}):</strong> ${getDetailedExplanation(i, correct, ans)}<br><span style="font-size:0.65rem;">(See section ${correct})</span>`;
+            expDiv.classList.add('show');
+        }
+        for(let i=19;i<=23;i++) {
+            const ans = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (ans === correct); if(ok) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${ans || 'none'} | Correct: ${correct}<br><br><strong>📖 Explanation (Question ${i}):</strong> ${getDetailedExplanation(i, correct, ans)}`;
+            expDiv.classList.add('show');
+        }
+        let summaryPoints=0, sumDetails="";
+        for(let i=24;i<=26;i++) {
+            const ans = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (ans === correct); if(ok) summaryPoints++;
+            sumDetails += `<p><strong>${i}.</strong> Your: "${ans || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            if(i===24) sumDetails += `<div class="word-detail"><strong>📖 reefs</strong> /riːfs/<br>🇬🇧 underwater coral structures<br>🇻🇳 rạn san hô</div>`;
+            if(i===25) sumDetails += `<div class="word-detail"><strong>📖 parasites</strong> /ˈpær.ə.saɪts/<br>🇬🇧 organisms living on host<br>🇻🇳 ký sinh trùng</div>`;
+            if(i===26) sumDetails += `<div class="word-detail"><strong>📖 prey</strong> /preɪ/<br>🇬🇧 animal hunted by predator<br>🇻🇳 con mồi</div>`;
+        }
+        total += summaryPoints;
+        document.getElementById('exp-summary').innerHTML = `<strong>Summary results (24-26)</strong>${sumDetails}`;
+        document.getElementById('exp-summary').classList.add('show');
+        document.getElementById('scoreDisplay').innerText = `${total} / 13`;
+        document.querySelectorAll('input, select, button').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"", q19:"",q20:"",q21:"",q22:"",q23:"", q24:"",q25:"",q26:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
